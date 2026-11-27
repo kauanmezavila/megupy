@@ -2,6 +2,7 @@
   <h1>MeguPy</h1>
   <p>The API differ</p>
   <p><b>v1.0.0: Little diffs lookuper</b></p>
+  <img src="imgs/banner.png">
 </div>
 
 # About

@@ -6,6 +6,9 @@ from datetime import datetime
 
 from Packages.colors import *
 
+def is_index(path: str) -> bool:
+    return bool(re.search(r"\[\d+\]", path))
+
 def get_files(origin="", home=Path.home(), closest=False):
     save_dir = Path(
         home,
@@ -69,18 +72,26 @@ Last Register:   {GREEN}{time_lastest}{RESET}""")
     modified = []
     added = []
 
+    CASES = 0
+
     # For excludeds
     for item in data_oldest[::2]:
+        if is_index(item):
+            CASES += 1
         if item not in data_latest[::2]:
             excluded.append([item, data_oldest[data_oldest.index(item) + 1].split(":")[0].strip()])
 
     # For addeds
     for item in data_latest[::2]:
+        if is_index(item):
+            CASES += 1
         if item not in data_oldest[::2]:
             added.append([item, data_latest[data_latest.index(item) + 1].split(":")[0].strip()])
 
     # For modifieds
     for i, item in enumerate(data_oldest[::2]):
+        if is_index(item):
+            CASES += 1
         if item in data_latest[::2]:
             after_oldest = data_oldest[(i * 2) + 1].strip()
             data_latest_indx = data_latest.index(item)
@@ -89,6 +100,8 @@ Last Register:   {GREEN}{time_lastest}{RESET}""")
             if after_oldest.split(":")[0] != after_latest.split(":")[0]:
                 modified.append([item.strip(), after_oldest.split(":")[0], after_latest.split(":")[0]])
 
+    if CASES > 0:
+        print(f"\n{BG_BRIGHT_YELLOW}{BRIGHT_BLACK + BOLD}/!\\{RESET}{BRIGHT_YELLOW} List item detected! This version of MeguPy may not work well with this...{RESET} [{CASES} detected]")
 
     return excluded, added, modified
 
