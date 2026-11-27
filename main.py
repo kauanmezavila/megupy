@@ -45,12 +45,14 @@ subparsers = parser.add_subparsers(
     required=True
 )
 
-register_parser = subparsers.add_parser("register")
-register_parser.add_argument("api_url")
+register_parser = subparsers.add_parser("register", help="Makes a new register")
+register_parser.add_argument("api_url", help="The API url")
+register_parser.add_argument("-n", "--no-values", action="store_true", help="Stores the API response values")
 
 
-check_parser = subparsers.add_parser("check")
-check_parser.add_argument("api_url")
+check_parser = subparsers.add_parser("check", help="Checks changes on the registers")
+check_parser.add_argument("api_url", help="The API url")
+check_parser.add_argument("-o", "--oldest", action="store_true", help="Compare using the oldest register")
 
 
 args = parser.parse_args()
@@ -59,16 +61,24 @@ banner()
 if args.command == "register":
     url = args.api_url
     response = requests.get(url)
+
+    print(f"\nGetting response from {GREEN}{url}{RESET}...")
+
     if response.status_code == 200:
         dados = response.json()
 
-        formatted = walk(dados)
+        if args.no_values:
+            formatted = walk(dados, colors=False, values=False)
 
+        else:
+            formatted = walk(dados)
+
+        print("\nData table being registered:")
         print_walk(walk(dados, colors=True))
         save(formatted, url, home)
         
     else:
-        print(f"Error: {response.status_code}")
+        print(f"\nError: {response.status_code}")
 
 if args.command == "check":
 
@@ -87,8 +97,13 @@ if args.command == "check":
         try: 
             url = args.api_url
 
-            latest, oldest = get_files(url, home)
-            print_compared(*compare(latest, oldest))
+            if args.oldest:
+                latest, oldest, *_ = get_files(url, home, False)
+                print_compared(*compare(latest, oldest), url=url)
+            else:
+                files = get_files(url, home, True)
+                latest, closest = files[0], files[-1]
+                print_compared(*compare(latest, closest), url=url)
         
         except Exception as e:
             print(f"Error: {e}")

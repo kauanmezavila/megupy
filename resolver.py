@@ -2,7 +2,7 @@ import requests
 
 from Packages.colors import *
 
-def walk(data, path="", colors=False):
+def walk(data, path="", colors=False, values=True):
     final_list = []
 
     def walkt(data, path=""):
@@ -14,7 +14,10 @@ def walk(data, path="", colors=False):
                     walkt(value, current_path)
                 else:
                     thing_type = str(type(value)).replace("<class '", "").replace("'>", "")
-                    final = f"{current_path} &%!=!%& {thing_type if not colors else resolve_type(thing_type)}:{value}"
+                    if values:
+                        final = f"{current_path} &%!=!%& {thing_type if not colors else resolve_type(thing_type)}:{value}"
+                    else:
+                        final = f"{current_path} &%!=!%& {thing_type if not colors else resolve_type(thing_type)}"
                     final_list.append(final)
 
         elif isinstance(data, list):
