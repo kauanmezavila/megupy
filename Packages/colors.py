@@ -239,9 +239,29 @@ def named(name: str) -> str:
     except KeyError:
         raise KeyError(f"Unknown color: {name}")
 
+def brighten(r: int, g: int, b: int, amount: float = 0.35) -> tuple:
+    """
+    Brighten RGB colors.
+    amount: 0.0 = original, 1.0 = white
+    """
+    if not 0 <= amount <= 1:
+        raise ValueError("amount must be between 0 and 1")
 
-def gradient(text: str, start: tuple, end: tuple) -> str:
-    """Apply an RGB gradient to text."""
+    r = int(r + (255 - r) * amount)
+    g = int(g + (255 - g) * amount)
+    b = int(b + (255 - b) * amount)
+
+    return r, g, b
+
+def gradient(
+    text: str,
+    start: tuple,
+    end: tuple,
+    bright: bool = False,
+    brightness: float = 0.35
+) -> str:
+    """Apply an RGB gradient to text, with optional brightness."""
+
     if not text:
         return ""
 
@@ -255,10 +275,12 @@ def gradient(text: str, start: tuple, end: tuple) -> str:
         g = int(start[1] + (end[1] - start[1]) * ratio)
         b = int(start[2] + (end[2] - start[2]) * ratio)
 
+        if bright:
+            r, g, b = brighten(r, g, b, brightness)
+
         result.append(f"{rgb(r, g, b)}{char}")
 
     return "".join(result) + RESET
-
 
 def paint(text: str, color: str, style: str = "") -> str:
     """Apply color and optional style to text."""

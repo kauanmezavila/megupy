@@ -85,4 +85,4 @@ def print_compared(excluded, added, modified):
 
     if not excluded and not added and not modified:
         print("")
-        print(f"{BRIGHT_GREEN}Nothings new :) {RESET}")
+        print(f"{BRIGHT_GREEN}Nothing new on the API structure.{RESET}")
