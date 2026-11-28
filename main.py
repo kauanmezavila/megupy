@@ -35,7 +35,8 @@ _________{BOLD}{gradient(r"| \  / | ___  __ _ _   _", (255, 0, 0), (0, 0, 0), br
             {BOLD}          {gradient(r"|___/", (255, 0, 0), (0, 0, 0), bright=True)}      {BRIGHT_BLUE}       {BRIGHT_YELLOW}|___/ {RESET}
 """ + WHITE +
     "==============================================\n" +
-    gradient(">>>>>>>>>>>>>>> The API differ <<<<<<<<<<<<<<<", (255, 0, 0), (0, 0, 0), bright=True))
+    ">>>>>>>>>>>>>>> " + gradient("The API differ", (255, 0, 0), (0, 0, 0), bright=True) + " <<<<<<<<<<<<<<<\n"
+    "> Repo " + gradient("https://github.com/kauanmezavila/megupy", (255, 0, 0), (0, 0, 0), bright=True))
     print(banner)
 
 parser = argparse.ArgumentParser(prog="MeguPy", description="The API differ")

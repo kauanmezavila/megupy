@@ -113,12 +113,12 @@ def print_compared(excluded, added, modified, url=""):
         for line in excluded:
             print(f"{BRIGHT_RED}-{RESET} {re.sub(r'\[\d+\]', "", line[0].strip())} {resolve_type(line[1])}")
     if added:
+        print("")
         for line in added:
-            print("")
             print(f"{BRIGHT_GREEN}+{RESET} {re.sub(r'\[\d+\]', "", line[0].strip())} {resolve_type(line[1])}")
     if modified:
+        print("")
         for line in modified:
-            print("")
             print(f"{BRIGHT_YELLOW}~{RESET} {re.sub(r'\[\d+\]', "", line[0])}: {resolve_type(line[1])} -> {resolve_type(line[2])}")
 
     if not excluded and not added and not modified:
