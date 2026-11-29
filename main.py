@@ -5,8 +5,10 @@ from pathlib import Path
 from resolver import *
 from saver import *
 from comparer import *
+from reader import *
 
-home = Path(Path.home(), ".MeguPI")
+version = "1.0.0"
+home = Path(Path.home(), ".MeguPy")
 
 # Original Banner
 #
@@ -39,72 +41,110 @@ _________{BOLD}{gradient(r"| \  / | ___  __ _ _   _", (255, 0, 0), (0, 0, 0), br
     "> Repo " + gradient("https://github.com/kauanmezavila/megupy", (255, 0, 0), (0, 0, 0), bright=True))
     print(banner)
 
-parser = argparse.ArgumentParser(prog="MeguPy", description="The API differ")
+def main():
+    parser = argparse.ArgumentParser(prog="MeguPy", description="The API differ")
 
-subparsers = parser.add_subparsers(
-    dest="command",
-    required=True
-)
+    subparsers = parser.add_subparsers(
+        dest="command",
+        required=True
+    )
 
-register_parser = subparsers.add_parser("register", help="Makes a new register")
-register_parser.add_argument("api_url", help="The API url")
-register_parser.add_argument("-n", "--no-values", action="store_true", help="Stores the API response values")
+    version_parser = subparsers.add_parser("version", help="Shows the version")
+
+    register_parser = subparsers.add_parser("register", help="Makes a new register")
+    register_parser.add_argument("api_url", help="The API url")
+    register_parser.add_argument("structure_path", help="The personalized request strucuture path")
+    register_parser.add_argument("-n", "--no-values", action="store_true", help="Don't stores the API response values, just the types")
+    register_parser.add_argument("-s", "--structure", action="store_true", help="Use a personalized request structure")
 
 
-check_parser = subparsers.add_parser("check", help="Checks changes on the registers")
-check_parser.add_argument("api_url", help="The API url")
-check_parser.add_argument("-o", "--oldest", action="store_true", help="Compare using the oldest register")
+    check_parser = subparsers.add_parser("check", help="Checks changes on the registers")
+    check_parser.add_argument("api_url", help="The API url")
+    check_parser.add_argument("-o", "--oldest", action="store_true", help="Compare using the oldest register")
 
 
-args = parser.parse_args()
+    args = parser.parse_args()
 
-banner()
-if args.command == "register":
-    url = args.api_url
-    response = requests.get(url)
+    if args.command != "version":
+        banner()
+    if args.command == "register":
+        if args.structure:
+            if not args.structure_path:
+                print("Error: Provide a path to the .json")
 
-    print(f"\nGetting response from {GREEN}{url}{RESET}...")
+            else:
+                url = args.api_url
+                config = load_request(Path(args.structure_path))
 
-    if response.status_code == 200:
-        dados = response.json()
+                response = requests.get(url, **config)
 
-        if args.no_values:
-            formatted = walk(dados, colors=False, values=False)
+                print(f"\nGetting response from {GREEN}{url}{RESET}...")
+
+                if response.status_code == 200:
+                    dados = response.json()
+
+                    if args.no_values:
+                        formatted = walk(dados, colors=False, values=False)
+
+                    else:
+                        formatted = walk(dados)
+
+                    print("\nData table being registered:")
+                    print_walk(walk(dados, colors=True))
+                    save(formatted, url, home)
+                    
+                else:
+                    print(f"\nError: {response.status_code}")
 
         else:
-            formatted = walk(dados)
-
-        print("\nData table being registered:")
-        print_walk(walk(dados, colors=True))
-        save(formatted, url, home)
-        
-    else:
-        print(f"\nError: {response.status_code}")
-
-if args.command == "check":
-
-    url = args.api_url
-    path = Path(
-        home,
-        "registers",
-        *url.replace("http://", "").replace("https://", "").split("/")
-    )
-    
-    quantity = sum(1 for p in path.glob("????????-????-????-????-????????????<*.json"))   
-    if quantity < 2:
-        print("\nImpossible to compare, you need at least two registers")
-    
-    else:
-        try: 
             url = args.api_url
+            response = requests.get(url)
 
-            if args.oldest:
-                latest, oldest, *_ = get_files(url, home, False)
-                print_compared(*compare(latest, oldest), url=url)
+            print(f"\nGetting response from {GREEN}{url}{RESET}...")
+
+            if response.status_code == 200:
+                dados = response.json()
+
+                if args.no_values:
+                    formatted = walk(dados, colors=False, values=False)
+
+                else:
+                    formatted = walk(dados)
+
+                print("\nData table being registered:")
+                print_walk(walk(dados, colors=True))
+                save(formatted, url, home)
+                
             else:
-                files = get_files(url, home, True)
-                latest, closest = files[0], files[-1]
-                print_compared(*compare(latest, closest), url=url)
+                print(f"\nError: {response.status_code}")
+
+    elif args.command == "check":
+
+        url = args.api_url
+        path = Path(
+            home,
+            "registers",
+            *url.replace("http://", "").replace("https://", "").split("/")
+        )
         
-        except Exception as e:
-            print(f"Error: {e}")
+        quantity = sum(1 for p in path.glob("????????-????-????-????-????????????<*.json"))   
+        if quantity < 2:
+            print("\nImpossible to compare, you need at least two registers")
+        
+        else:
+            try: 
+                url = args.api_url
+
+                if args.oldest:
+                    latest, oldest, *_ = get_files(url, home, False)
+                    print_compared(*compare(latest, oldest), url=url)
+                else:
+                    files = get_files(url, home, True)
+                    latest, closest = files[0], files[-1]
+                    print_compared(*compare(latest, closest), url=url)
+            
+            except Exception as e:
+                print(f"Error: {e}")
+
+    elif args.command:
+        print(gradient(f"MeguPy {version}", (255, 0, 0), (0, 0, 0), bright=True))
