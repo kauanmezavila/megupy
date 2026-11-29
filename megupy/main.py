@@ -64,6 +64,8 @@ def main():
 
     version_parser = subparsers.add_parser("version", help="Shows the version")
 
+    update_parser = subparsers.add_parser("update", help="Shows the version")
+
     register_parser = subparsers.add_parser("register", help="Makes a new register")
     register_parser.add_argument("api_url", help="The API url")
     register_parser.add_argument(
@@ -224,8 +226,11 @@ def main():
 
         print(f"{GREEN}Email settings saved to {home / '.env'}; test email sent to {YELLOW}{recipient}{RESET}")
 
-    elif args.command:
+    elif args.command == "version":
         print(gradient(f"MeguPy {version}", (255, 0, 0), (0, 0, 0), bright=True))
+
+    elif args.command == "update":
+        run(["pipx", "uninstall", "megupy", "&&", "pipx", "install", "git+https://github.com/kauanmezavila/megupy.git"])
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 <div align="center">
   <h1>MeguPy</h1>
   <p>The API differ</p>
-  <p><b>v2.0.0: GET APIs guard</b></p>
+  <p><b>v2.1.0: GET APIs guard</b></p>
   <img src="imgs/banner.png">
 </div>
 
@@ -49,8 +49,10 @@ pipx uninstall megupy && pipx install .
 Or, if you have `make` installed, just run:
 
 ```bash
-make compile
+make install
 ```
+
+> "You got a mail!" Want to update OR maked changes on the code and wants to try? Click [Here](#report-003)
 
 Install Pipx if you don't have it:
 
@@ -267,3 +269,23 @@ sudo apt install python3-venv python3-pip
 
 The structure path is resolved **relative to the jobs JSON file**.
 Unless it starts with `~` or is absolute.
+
+## Report-003
+
+To update, just run:
+
+```bash
+megupy update
+```
+
+If you have `make` installed, run on the code folder
+
+```bash
+make compile
+```
+
+Other way to update, run on the folder:
+
+```bash
+make update
+```
