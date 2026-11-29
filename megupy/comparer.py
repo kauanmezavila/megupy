@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 from datetime import datetime
 
-from Packages.colors import *
+from .colors import *
 
 def is_index(path: str) -> bool:
     return bool(re.search(r"\[\d+\]", path))

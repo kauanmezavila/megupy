@@ -1,6 +1,7 @@
 import requests
 
-from Packages.colors import *
+from .colors import *
+
 
 def walk(data, path="", colors=False, values=True):
     final_list = []
@@ -13,7 +14,9 @@ def walk(data, path="", colors=False, values=True):
                 if isinstance(value, (dict, list)):
                     walkt(value, current_path)
                 else:
-                    thing_type = str(type(value)).replace("<class '", "").replace("'>", "")
+                    thing_type = (
+                        str(type(value)).replace("<class '", "").replace("'>", "")
+                    )
                     if values:
                         final = f"{current_path} &%!=!%& {thing_type if not colors else resolve_type(thing_type)}:{value}"
                     else:
@@ -27,6 +30,7 @@ def walk(data, path="", colors=False, values=True):
 
     walkt(data, path)
     return final_list
+
 
 def print_walk(data):
     biggest = 0
@@ -42,15 +46,19 @@ def print_walk(data):
 
     for item in data:
         splitted = item.split("&%!=!%&")
-        space = (biggest - (len(splitted[0]) + len(splitted[1])))
+        space = biggest - (len(splitted[0]) + len(splitted[1]))
         if space > biggest_space:
             biggest_space = space
             biggest_space_item = item
-    
+
     for item in data:
         splitted = item.split("&%!=!%&")
         default_space = " " * ((biggest - (len(splitted[0]) + len(splitted[1]))))
-        excending = " " * (biggest_space + len((biggest_space_item.split("&%!=!%&")[0])) - (len(default_space) + len(splitted[0])))
+        excending = " " * (
+            biggest_space
+            + len((biggest_space_item.split("&%!=!%&")[0]))
+            - (len(default_space) + len(splitted[0]))
+        )
         one_item = f"| {splitted[0]} {default_space + excending} |{splitted[1]}"
         items.append(one_item)
 
@@ -66,4 +74,3 @@ def print_walk(data):
     for thing in items:
         print(thing + " " * (biggest_item_in_items - len(thing)) + " |")
     print("+" + "-" * (biggest_item_in_items - 13) + "+")
-    

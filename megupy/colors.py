@@ -61,6 +61,7 @@ BG_BRIGHT_WHITE = "\033[107m"
 BG_GRAY = BG_BRIGHT_BLACK
 BG_GREY = BG_GRAY
 
+
 def color256(index: int) -> str:
     """Return a 256-color foreground ANSI code."""
     if not 0 <= index <= 255:
@@ -93,7 +94,6 @@ def _validate_rgb(r, g, b):
     for value in (r, g, b):
         if not isinstance(value, int) or not 0 <= value <= 255:
             raise ValueError("RGB values must be integers from 0 to 255")
-
 
 
 def hex_color(value: str) -> str:
@@ -146,7 +146,6 @@ COLORS = {
     "coral": "#FF7F50",
     "rose": "#FF007F",
     "firebrick": "#B22222",
-
     # Oranges
     "orange": "#FFA500",
     "dark_orange": "#FF8C00",
@@ -154,14 +153,12 @@ COLORS = {
     "tangerine": "#F28500",
     "peach": "#FFCBA4",
     "burnt_orange": "#CC5500",
-
     # Yellows
     "gold": "#FFD700",
     "lemon": "#FFF44F",
     "mustard": "#FFDB58",
     "sunflower": "#FFC512",
     "cream": "#FFFDD0",
-
     # Greens
     "lime": "#00FF00",
     "lime_green": "#32CD32",
@@ -173,7 +170,6 @@ COLORS = {
     "jade": "#00A86B",
     "teal_green": "#008080",
     "neon_green": "#39FF14",
-
     # Blues
     "sky": "#87CEEB",
     "azure": "#007FFF",
@@ -184,14 +180,12 @@ COLORS = {
     "sapphire": "#0F52BA",
     "ice_blue": "#D6F1FF",
     "electric_blue": "#7DF9FF",
-
     # Cyans
     "cyan": "#00FFFF",
     "aqua": "#00FFFF",
     "turquoise": "#40E0D0",
     "teal": "#008080",
     "mint_blue": "#AAF0D1",
-
     # Purples
     "purple": "#800080",
     "violet": "#8F00FF",
@@ -201,7 +195,6 @@ COLORS = {
     "amethyst": "#9966CC",
     "grape": "#6F2DA8",
     "royal_purple": "#7851A9",
-
     # Pinks
     "pink": "#FFC0CB",
     "hot_pink": "#FF69B4",
@@ -209,7 +202,6 @@ COLORS = {
     "fuchsia": "#FF00FF",
     "bubblegum": "#FF85C1",
     "dusty_rose": "#DCAE96",
-
     # Browns
     "brown": "#A52A2A",
     "chocolate": "#D2691E",
@@ -217,7 +209,6 @@ COLORS = {
     "bronze": "#CD7F32",
     "copper": "#B87333",
     "caramel": "#C68E17",
-
     # Grays
     "black": "#000000",
     "charcoal": "#36454F",
@@ -239,6 +230,7 @@ def named(name: str) -> str:
     except KeyError:
         raise KeyError(f"Unknown color: {name}")
 
+
 def brighten(r: int, g: int, b: int, amount: float = 0.35) -> tuple:
     """
     Brighten RGB colors.
@@ -253,12 +245,9 @@ def brighten(r: int, g: int, b: int, amount: float = 0.35) -> tuple:
 
     return r, g, b
 
+
 def gradient(
-    text: str,
-    start: tuple,
-    end: tuple,
-    bright: bool = False,
-    brightness: float = 0.35
+    text: str, start: tuple, end: tuple, bright: bool = False, brightness: float = 0.35
 ) -> str:
     """Apply an RGB gradient to text, with optional brightness."""
 
@@ -281,6 +270,7 @@ def gradient(
         result.append(f"{rgb(r, g, b)}{char}")
 
     return "".join(result) + RESET
+
 
 def paint(text: str, color: str, style: str = "") -> str:
     """Apply color and optional style to text."""
@@ -310,6 +300,7 @@ def debug(text: str) -> str:
 def critical(text: str) -> str:
     return paint(text, BG_RED, BOLD)
 
+
 THEMES = {
     "kml": {
         "primary": hex_color("#F5C400"),
@@ -317,49 +308,42 @@ THEMES = {
         "accent": hex_color("#FFFFFF"),
         "background": bg_hex("#111111"),
     },
-
     "cyberpunk": {
         "primary": hex_color("#FF00FF"),
         "secondary": hex_color("#00FFFF"),
         "accent": hex_color("#39FF14"),
         "background": bg_hex("#0A0014"),
     },
-
     "matrix": {
         "primary": hex_color("#00FF41"),
         "secondary": hex_color("#008F11"),
         "accent": hex_color("#CCFFCC"),
         "background": bg_hex("#000000"),
     },
-
     "ocean": {
         "primary": hex_color("#0077B6"),
         "secondary": hex_color("#00B4D8"),
         "accent": hex_color("#90E0EF"),
         "background": bg_hex("#03045E"),
     },
-
     "sunset": {
         "primary": hex_color("#FF4500"),
         "secondary": hex_color("#FF8C00"),
         "accent": hex_color("#FFD700"),
         "background": bg_hex("#2B0A3D"),
     },
-
     "forest": {
         "primary": hex_color("#228B22"),
         "secondary": hex_color("#50C878"),
         "accent": hex_color("#BCB88A"),
         "background": bg_hex("#0B1D0B"),
     },
-
     "dracula": {
         "primary": hex_color("#BD93F9"),
         "secondary": hex_color("#FF79C6"),
         "accent": hex_color("#8BE9FD"),
         "background": bg_hex("#282A36"),
     },
-
     "monochrome": {
         "primary": hex_color("#FFFFFF"),
         "secondary": hex_color("#C0C0C0"),

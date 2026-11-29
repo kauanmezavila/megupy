@@ -1,2 +1,2 @@
 compile:
-	pipx uninstall megupy && pipx install .
+	pipx uninstall megupy && pipx install --force .

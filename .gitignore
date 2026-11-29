@@ -2,6 +2,9 @@ __pycache__/
 .venv/
 build/
 *.egg-info/
+tests/
 
 notes.md
 api.js
+job.json
+structure.json

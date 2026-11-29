@@ -1,9 +1,36 @@
 <div align="center">
   <h1>MeguPy</h1>
   <p>The API differ</p>
-  <p><b>v1.1.0: Little diffs lookuper</b></p>
+  <p><b>v2.0.0: GET APIs guard</b></p>
   <img src="imgs/banner.png">
 </div>
+
+# About
+
+Tired of needing to EVERY time need to make urgent changes on an API because it changed the response structure while your application in production?
+
+**MeguPy CAN SOLVE IT!**
+
+The idea is a API response differ that can notify you about changes in your APIs
+
+> **P.S.: Support to ONLY GET methods**
+
+# What it can do NOW
+
+- Register APIs responses:
+  - With values or not (for data protection)
+  - Personalized request structure
+- Compare results:
+  - By oldest or just before the last one
+- Daemon/Cron Job:
+  - Set a registers and compare cron job on your PC
+  - It can send the modifications on your email
+- Personalized requests:
+  - Set a personalized request body, params and header
+
+# What it WILL do
+
+- Intelligent support for lists
 
 # Install it
 
@@ -119,29 +146,6 @@ sudo dnf install pipx
 pipx ensurepath
 ```
 
-# About
-
-Tired of needing to EVERY time need to make urgent changes on an API because it changed the response structure while your application in production?
-
-**MeguPy CAN SOLVE IT!**
-
-The idea is a API response differ that can notify you about changes in your APIs
-
-# What it can do NOW
-
-- Register APIs responses:
-  - With values or not (for data protection)
-  - Personalized request structure
-- Compare results:
-  - By oldest or just before the last one
-
-# What it WILL do
-
-- Daemon/Cron Job
-- Intelligent support for lists
-- Notification system
-- APIs that requires keys
-
 # Utils
 
 ## Personalized request strucuture
@@ -167,6 +171,88 @@ To pass personalized header, params, and body, you can create a .json like this:
 
 Headers defines the header; params, the params; and body, the body as well.
 
+## Cron Job
+
+MeguPy can deploy cron verifications job on your, just set the [job.json](#job-json-strucuture) and a [structure.json](#personalized-request-strucuture) for each API
+
+| Supported Time **Type** | Supported Time **Values**                                    |
+| ----------------------- | ------------------------------------------------------------ |
+| seconds:N               | Any Integer                                                  |
+| minutes:N               | Any Integer                                                  |
+| hours:N                 | Any Integer                                                  |
+| time:HH:MM              | HH=0-24 (Any day VALID hour) MM=00-59 (Any day VALID minute) |
+| day:N                   | Any valid day of the month, 1-31                             |
+| week:N                  | Any valid weekday, 1 = Monday through 7 = Sunday             |
+
+> "You got a mail!" Make sure how to set the structure.json path, Click [Here](#report-002)
+
+Install the background service with the jobs configuration:
+
+```bash
+megupy service install --config /path/to/jobs.json
+```
+
+Configure SMTP email notifications (settings are saved in `~/.MeguPy/.env`):
+
+```bash
+megupy setup --email smtp@email.com --password your-smtp-password --receive=True --recipient alerts@email.com
+```
+
+`--recipient` is optional; without it, notifications go to the SMTP email address.
+Set `--receive=False` to disable change notification emails. When enabled, MeguPy
+sends an email when a scheduled job detects added, removed, or modified API fields.
+Each `setup` run sends a test email; if it fails, the command prints the error and
+exits with a failure status while keeping the saved settings for correction.
+
+Manage the installed service:
+
+```bash
+megupy service status
+megupy service start
+megupy service stop
+```
+
+## Job json strucuture
+
+Make sure to follow this structure
+
+```json
+{
+  "jobs": {
+    "product-api": {
+      "url": "https://api.store.com",
+      "structure": "~/structures/products/structure.json",
+      "time": "minutes:30"
+    },
+    "payments-api": {
+      "url": "https://api.gateway.cash",
+      "structure": "~/structures/gateway/structure.json",
+      "time": "seconds:30"
+    },
+    "backend-api": {
+      "url": "https://backend.host.com",
+      "structure": "~/structures/backend/structure.json",
+      "time": "time:8:05"
+    },
+    "service-api": {
+      "url": "https://service.com",
+      "structure": "~/structures/service/structure.json",
+      "time": "time:17:00"
+    },
+    "database-api": {
+      "url": "https://database.com",
+      "structure": "~/structures/database/structure.json",
+      "time": "day:5"
+    },
+    "random-api": {
+      "url": "https://api.fun.com",
+      "structure": "~/structures/database/structure.json",
+      "time": "week:1"
+    }
+  }
+}
+```
+
 # Mails
 
 ## Report-001
@@ -176,3 +262,8 @@ If it failed because of something about venv, try:
 ```bash
 sudo apt install python3-venv python3-pip
 ```
+
+## Report-002
+
+The structure path is resolved **relative to the jobs JSON file**.
+Unless it starts with `~` or is absolute.
