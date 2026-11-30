@@ -34,6 +34,16 @@ The idea is a API response differ that can notify you about changes in your APIs
 
 # Install it
 
+## Quick Install
+
+If you already have pipx, just run:
+
+```bash
+pipx install git+https://github.com/kauanmezavila/megupy.git
+```
+
+## Manual Install
+
 Clone the repo
 
 ```bash
