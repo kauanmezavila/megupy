@@ -1,0 +1,48 @@
+
+name: Build MeguPy
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: linux
+            artifact: megupy-linux
+          - os: windows-latest
+            name: windows
+            artifact: megupy-windows
+          - os: macos-15
+            name: macos
+            artifact: megupy-macos
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+          pip install pyinstaller
+
+      - name: Build
+        run: |
+          pyinstaller --onedir --clean --noconfirm --name megupy --paths . megupy_entry.py
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: dist/megupy/
