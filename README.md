@@ -34,6 +34,10 @@ The idea is a API response differ that can notify you about changes in your APIs
 
 # Install it
 
+## Prebuilt executables
+
+Download the executable for your operating system from the [MeguPy Releases page](https://github.com/kauanmezavila/megupy/releases).
+
 ## Quick Install
 
 If you already have pipx, just run:
